@@ -4,11 +4,12 @@ import { argv } from 'node:process';
 
 const DIST = 'dist';
 const SRC = 'src/chrome';
-const STATIC_FILES = ['manifest.json', 'options.html'];
+const STATIC_FILES = ['manifest.json', 'options.html', 'popup.html'];
 const ENTRIES = [
     `${SRC}/content-script.ts`,
     `${SRC}/service-worker.ts`,
     `${SRC}/options.tsx`,
+    `${SRC}/popup.tsx`,
 ];
 
 const watch = argv.includes('--watch');
@@ -20,6 +21,7 @@ const ctx = await esbuild.context({
     entryPoints: ENTRIES,
     bundle: true,
     outdir: DIST,
+    loader: { '.inject.css': 'text' },
     format: 'iife',
     target: 'chrome120',
     jsx: 'automatic',

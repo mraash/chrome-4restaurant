@@ -1,5 +1,5 @@
 import { DEFAULT_CATEGORIES } from '../data/default-categories';
-import type { ExtensionConfig } from './types';
+import type { ContextMenuAction, ExtensionConfig } from './types';
 
 export const STORAGE_KEY = 'config';
 
@@ -30,13 +30,16 @@ export const SEPARATOR_ROW_CLASS = 'four-restaurant-separator';
 export const CATCHALL_CATEGORY_NAME = 'Pārējie';
 
 export interface ContextMenuDef {
-    id: 'group-products' | 'export-excel' | 'export-horizon-with-quantity' | 'export-horizon-codes-only';
+    id: string;
     title: string;
+    action?: ContextMenuAction;
+    parentId?: string;
 }
 
 export const CONTEXT_MENU_ITEMS: ReadonlyArray<ContextMenuDef> = [
-    { id: 'group-products', title: 'Apstrādāt produktu pieprasījumu' },
-    { id: 'export-excel', title: 'Eksportēt uz Excel' },
-    { id: 'export-horizon-with-quantity', title: 'Eksportēt uz Horizon failu (produkti + daudzums)' },
-    { id: 'export-horizon-codes-only', title: 'Eksportēt uz Horizon failu (produkti)' },
+    { id: 'pieprasijums-parent', title: 'Pieprasījums' },
+    { id: 'group-products',                title: 'Apstrādāt pieprasījumu',                  action: 'group-products',                  parentId: 'pieprasijums-parent' },
+    { id: 'export-excel',                  title: 'Eksportēt uz Excel',                       action: 'export-excel',                    parentId: 'pieprasijums-parent' },
+    { id: 'export-horizon-with-quantity',  title: 'Horizon (ar daudzumu)',                    action: 'export-horizon-with-quantity',    parentId: 'pieprasijums-parent' },
+    { id: 'export-horizon-codes-only',     title: 'Horizon (tikai kodi)',                     action: 'export-horizon-codes-only',       parentId: 'pieprasijums-parent' },
 ];

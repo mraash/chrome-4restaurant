@@ -1,5 +1,6 @@
 import { groupProducts } from '../content/group-products';
 import { replaceSignatures } from '../content/signature-replace';
+import { convertChefSummary } from '../pages/chef-summary';
 import { exportExcel } from '../exporters/excel';
 import { exportHorizon } from '../exporters/horizon';
 import type { RuntimeMessage, RuntimeResponse } from '../shared/types';
@@ -38,6 +39,9 @@ async function handle(message: RuntimeMessage): Promise<void> {
             return;
         case 'export-horizon-codes-only':
             await exportHorizon({ includeQuantities: false });
+            return;
+        case 'convert-chef-summary':
+            await convertChefSummary();
             return;
     }
 }

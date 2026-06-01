@@ -1,0 +1,19 @@
+:root { --line:#888; --head:#f2f2f2; --dark:#222; }
+* { box-sizing:border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin:0; color:var(--dark); font-size:7.2pt; }
+@page { size:A4 landscape; margin:6mm; }
+.page { padding:6mm; }
+h1 { font-size:9pt; margin:0 0 1.5mm 0; }
+.meta { margin-bottom:2mm; line-height:1.22; }
+table { border-collapse:collapse; width:100%; table-layout:fixed; }
+th, td { border:0.35pt solid var(--line); padding:0.85mm 1.05mm; vertical-align:top; font-size:inherit; }
+th { background:var(--head); font-weight:700; font-size:8pt; }
+.right { text-align:right; white-space:nowrap; }
+.center { text-align:center; }
+.nowrap { white-space:nowrap; }
+.small { font-size:0.75em; line-height:1.12; }
+.tag { display:inline-block; min-width:18px; padding:0 2px; border:0.35pt solid #999; background:#f7f7f7; text-align:center; font-weight:700; margin-right:3px; }
+.breakdown-line { display:block; margin:0 0 0.45mm 0; }
+.cat-header td { background:#e8e8e8; font-weight:700; padding:0.7mm 1.05mm; text-align:center; }
+.legend { margin-top:1.5mm; color:#444; }
+@media print { body { margin:0; } .page { padding:0; } }

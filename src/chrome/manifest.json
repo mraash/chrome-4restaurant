@@ -27,6 +27,7 @@
     ],
     "options_page": "options.html",
     "action": {
-        "default_title": "4Restaurant"
+        "default_title": "4Restaurant",
+        "default_popup": "popup.html"
     }
 }

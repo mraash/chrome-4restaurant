@@ -33,7 +33,8 @@ export type ContextMenuAction
     = | 'group-products'
         | 'export-excel'
         | 'export-horizon-with-quantity'
-        | 'export-horizon-codes-only';
+        | 'export-horizon-codes-only'
+        | 'convert-chef-summary';
 
 export interface RuntimeMessage {
     action: ContextMenuAction;

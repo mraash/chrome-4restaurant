@@ -1,5 +1,5 @@
 import { CONTEXT_MENU_ITEMS } from '../shared/constants';
-import type { ContextMenuAction, RuntimeMessage } from '../shared/types';
+import type { RuntimeMessage } from '../shared/types';
 
 chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.removeAll(() => {
@@ -9,6 +9,7 @@ chrome.runtime.onInstalled.addListener(() => {
                 title: item.title,
                 contexts: ['page', 'frame', 'selection'],
                 documentUrlPatterns: ['file:///*'],
+                ...(item.parentId ? { parentId: item.parentId } : {}),
             });
         }
     });
@@ -16,8 +17,9 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (!tab?.id) return;
-    const action = info.menuItemId as ContextMenuAction;
-    const message: RuntimeMessage = { action };
+    const def = CONTEXT_MENU_ITEMS.find(i => i.id === info.menuItemId);
+    if (!def?.action) return;
+    const message: RuntimeMessage = { action: def.action };
     void deliver(tab.id, message);
 });
 
