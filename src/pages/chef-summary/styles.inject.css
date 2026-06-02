@@ -108,4 +108,12 @@ th {
         max-width: none;
         padding: 0;
     }
+
+    thead {
+        display: table-row-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
 }
