@@ -18,7 +18,8 @@ const MEAL_ORDER = ['B', 'P', 'V', 'OV'];
 interface MealEntry {
     recipe: string;
     portions: number;
-    quantity: number;
+    neto: number;
+    bruto: number;
 }
 
 interface IngredientData {
@@ -103,28 +104,30 @@ function parseIngredients(): Map<string, IngredientData> {
         const cells = Array.from(row.cells);
 
         if (row.classList.contains('recipe-row')) {
-            currentRecipe = (cells[0]?.textContent ?? '').replace(/ /g, '').trim();
+            currentRecipe = (cells[0]?.textContent ?? '').replace(/^[ \s]+/, '').trim();
             currentPortions = parseInt((cells[1]?.textContent ?? '0').trim(), 10);
             continue;
         }
 
         if (cells[0]?.getAttribute('colspan') === '2' && cells.length >= 2) {
             const ingredient = (cells[0].textContent ?? '').trim();
-            const parsed = parseQty((cells[1]?.textContent ?? '').trim());
-            if (!ingredient || !parsed) continue;
+            const parsedNeto = parseQty((cells[1]?.textContent ?? '').trim());
+            if (!ingredient || !parsedNeto) continue;
+            const parsedBruto = parseQty((cells[2]?.textContent ?? '').trim());
 
             let data = map.get(ingredient);
             if (!data) {
-                data = { unit: parsed.unit, total: 0, byMeal: new Map() };
+                data = { unit: parsedNeto.unit, total: 0, byMeal: new Map() };
                 map.set(ingredient, data);
             }
-            data.total += parsed.value;
+            data.total += parsedNeto.value;
 
             if (!data.byMeal.has(currentMeal)) data.byMeal.set(currentMeal, []);
             data.byMeal.get(currentMeal)!.push({
                 recipe: currentRecipe,
                 portions: currentPortions,
-                quantity: parsed.value,
+                neto: parsedNeto.value,
+                bruto: parsedBruto?.value ?? parsedNeto.value,
             });
         }
     }
@@ -149,7 +152,7 @@ function IngredientRow({ name, data }: { name: string; data: IngredientData }) {
         .map(tag => {
             const entries = data.byMeal.get(tag)!;
             const parts = entries
-                .map(e => `${e.recipe} (${e.portions}) – ${fmt(e.quantity, data.unit)}`)
+                .map(e => `${e.recipe} (${e.portions}) – ${fmt(e.neto, data.unit)} ${data.unit} / ${fmt(e.bruto, data.unit)} ${data.unit}`)
                 .join('; ');
             return (
                 <span class="breakdown-line">
