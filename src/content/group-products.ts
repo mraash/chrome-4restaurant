@@ -67,18 +67,21 @@ export async function groupProducts(): Promise<void> {
     }
 }
 
-/** Returns the first category matching the product name, or `null` for the catch-all bucket. */
+/** Returns the category whose longest keyword matches the product name, or `null` for the catch-all bucket. */
 function categorize(productName: string, categories: Category[]): Category | null {
     const lower = productName.toLowerCase();
+    let best: { cat: Category; len: number } | null = null;
     for (const cat of categories) {
         for (const rule of cat.rules) {
-            const kw = rule.keyword.trim();
-            if (kw && lower.includes(kw.toLowerCase())) {
-                return cat;
+            const kw = rule.keyword.trim().toLowerCase();
+            if (kw && lower.includes(kw)) {
+                if (!best || kw.length > best.len) {
+                    best = { cat, len: kw.length };
+                }
             }
         }
     }
-    return null;
+    return best ? best.cat : null;
 }
 
 function removeExistingSeparators(table: HTMLTableElement): void {
