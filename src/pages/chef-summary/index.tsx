@@ -1,4 +1,5 @@
 import { render } from 'preact';
+import { categorize } from '../../shared/categorize';
 import { CATCHALL_CATEGORY_NAME } from '../../shared/constants';
 import { getConfig } from '../../shared/storage';
 import type { Category } from '../../shared/types';
@@ -133,17 +134,6 @@ function parseIngredients(): Map<string, IngredientData> {
     }
 
     return map;
-}
-
-function categorize(name: string, categories: Category[]): Category | null {
-    const lower = name.toLowerCase();
-    for (const cat of categories) {
-        for (const rule of cat.rules) {
-            const kw = rule.keyword.trim();
-            if (kw && lower.includes(kw.toLowerCase())) return cat;
-        }
-    }
-    return null;
 }
 
 function IngredientRow({ name, data }: { name: string; data: IngredientData }) {

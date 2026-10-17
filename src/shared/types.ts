@@ -1,5 +1,5 @@
 export interface CategoryRule {
-    /** Keyword matched against product name (case-insensitive, contains-match). */
+    /** Full product name, matched exactly against the product name (ignoring case and diacritics). */
     keyword: string;
 }
 

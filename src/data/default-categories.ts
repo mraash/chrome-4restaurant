@@ -2,11 +2,9 @@ import type { Category } from '../shared/types';
 
 /**
  * Default category list shipped with the extension. Sourced from the user's prior
- * 4Restaurant project. Rules are full product names — matching is contains/substring
- * (case-insensitive), so shorter keywords like "Bietes" can substring-match longer
- * products like "Bietes marinētas" depending on category order. The categories below
- * are listed in the order the user provided; reorder if you want a different
- * fallthrough behaviour.
+ * 4Restaurant project. Rules are full product names — matching is exact, ignoring only
+ * letter case and diacritics, so "Bietes" does not match "Bietes marinētas". If the same
+ * name appears in several categories, the first category in this list wins.
  */
 export const DEFAULT_CATEGORIES: Category[] = [
     category('augli-darzeni', 'Augļi & dārzeņi', [
@@ -24,8 +22,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     ]),
 
     category('piena-produkti', 'Piena produkti', [
-        'Biezpiens vājpiena', 'Jogurts Grieķu', 'Jogurts ar augļu piedevām',
-        'Jogurts bezpiedevu', 'Kefīrs', 'Krējums', 'Krējums saldais',
+        'Biezpiena krēms deserts 160g', 'Biezpiens', 'Biezpiens vājpiena', 'Jogurts Grieķu',
+        'Jogurts ar augļu piedevām', 'Jogurts ar augļu piedevām 160g',
+        'Jogurts bezpiedevu', 'Jogurts bezpiedevu 200g', 'Kefīrs', 'Krējums', 'Krējums saldais',
         'Krēmsiers Baltais', 'Piens', 'Siers', 'Siers CIETAIS', 'Siers Fetas',
         'Siers Mocarella mini', 'Siers Rīvēts', 'Svagais siers bez piedevām', 'Sviests',
     ]),
@@ -52,11 +51,12 @@ export const DEFAULT_CATEGORIES: Category[] = [
         'Saldēti burkāni kubiņos', 'Saldēti burkāni-zirnīši', 'Saldēti cukini',
         'Saldēti puķkāposti', 'Saldēti pētersīļi', 'Saldēti rabarberi', 'Saldēti zirņi',
         'Saldēti ķirši', 'Saldēti šampinjoni', 'Saldēts dārzeņu maisījums',
-        'Saldēts meksikāņu maisījums',
+        'Saldēts meksikāņu maisījums', 'Saldētas skābenes', 'Pīrādziņš ar gaļu',
     ]),
 
     category('bakaleja', 'Bakaleja', [
-        'Auzu pārslas', 'Bietes marinētas', 'Bulgurs', 'Cepamais pulveris Soda', 'Cukurs',
+        'Auzu pārslas', 'Bietes marinētas', 'Bulgurs', 'Cepamais pulveris', 'Cepamais pulveris Soda',
+        'Cepumi smilšu', 'Cukurs',
         'Četru graudu pārslas', 'Eļļa rapšu/saulespuķu', 'Griķi', 'Grūbas',
         'Gurķi konservēti', 'Ievārījums', 'Kafija malta TCHIBO, MERILD, JACOBS', 'Kakao',
         'Kokosriekstu skaidiņas', 'Kompots ananāsu', 'Kompots persiku',
@@ -71,7 +71,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         'Skābenes konservētas', 'Soda dzeramā', 'Skumbrija s/s', 'Tomāti s/s mizoti',
         'Tomātu pasta', 'Tuncis gabaliņos s/s', 'Trīs graudu pārslas', 'Tēja kg',
         'Vaniļas  cukurs', 'Zemesrieksti lobīti', 'Zirņi konservēti', 'Zirņi pelēkie',
-        'Zirņi šķeltie', 'Žāvētu augļu maisījums, rieksti, rozīnes',
+        'Zirņi šķeltie', 'Žāvēti āboli', 'Žāvētas plūmes', 'Žāvētas aprikozes', 'Žāvētu augļu maisījums, rieksti, rozīnes',
         'Citronskābe', 'Etiķis galda 9%', 'Garšviela universālā', 'Kanēlis malts',
         'Karijs', 'Krustnagliņas', 'Kurkuma, estragons', 'Ķimenes', 'Lauru lapas',
         'Pipari melnie malti', 'Piparmētras', 'Sinepes Angļu', 'Sarkanās paprikas pulveris',

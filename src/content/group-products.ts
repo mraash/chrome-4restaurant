@@ -1,6 +1,6 @@
+import { categorize } from '../shared/categorize';
 import { CATCHALL_CATEGORY_NAME, SEPARATOR_ROW_CLASS } from '../shared/constants';
 import { getConfig } from '../shared/storage';
-import type { Category } from '../shared/types';
 import { findProductTable, readLayout } from './table';
 
 const LV_COLLATOR = new Intl.Collator('lv-LV', { sensitivity: 'base' });
@@ -65,23 +65,6 @@ export async function groupProducts(): Promise<void> {
         layout.tbody.appendChild(createSeparator(CATCHALL_CATEGORY_NAME, colspan));
         for (const row of catchall) layout.tbody.appendChild(row);
     }
-}
-
-/** Returns the category whose longest keyword matches the product name, or `null` for the catch-all bucket. */
-function categorize(productName: string, categories: Category[]): Category | null {
-    const lower = productName.toLowerCase();
-    let best: { cat: Category; len: number } | null = null;
-    for (const cat of categories) {
-        for (const rule of cat.rules) {
-            const kw = rule.keyword.trim().toLowerCase();
-            if (kw && lower.includes(kw)) {
-                if (!best || kw.length > best.len) {
-                    best = { cat, len: kw.length };
-                }
-            }
-        }
-    }
-    return best ? best.cat : null;
 }
 
 function removeExistingSeparators(table: HTMLTableElement): void {

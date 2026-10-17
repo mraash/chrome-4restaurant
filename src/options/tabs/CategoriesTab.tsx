@@ -250,8 +250,8 @@ function CategoryDetail({
             </div>
             <h2>Atslēgvārdi</h2>
             <p class="muted" style="margin:0">
-                Produkts pieder šai kategorijai, ja tā nosaukumā ir kaut viens no šiem
-                atslēgvārdiem (reģistrjutības nav).
+                Produkts pieder šai kategorijai, ja tā nosaukums precīzi sakrīt ar kādu no šiem
+                atslēgvārdiem (reģistrs un garumzīmes/mīkstinājuma zīmes netiek ņemtas vērā).
             </p>
             <div class={styles.ruleList} ref={ruleListRef}>
                 {cat.rules.length === 0
