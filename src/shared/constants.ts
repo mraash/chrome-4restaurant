@@ -37,9 +37,9 @@ export interface ContextMenuDef {
 }
 
 export const CONTEXT_MENU_ITEMS: ReadonlyArray<ContextMenuDef> = [
-    { id: 'pieprasijums-parent', title: 'Pieprasījums' },
-    { id: 'group-products',                title: 'Apstrādāt pieprasījumu',                  action: 'group-products',                  parentId: 'pieprasijums-parent' },
-    { id: 'export-excel',                  title: 'Eksportēt uz Excel',                       action: 'export-excel',                    parentId: 'pieprasijums-parent' },
-    { id: 'export-horizon-with-quantity',  title: 'Horizon (ar daudzumu)',                    action: 'export-horizon-with-quantity',    parentId: 'pieprasijums-parent' },
-    { id: 'export-horizon-codes-only',     title: 'Horizon (tikai kodi)',                     action: 'export-horizon-codes-only',       parentId: 'pieprasijums-parent' },
+    { id: 'product-request-parent', title: 'Pieprasījums' },
+    { id: 'group-products',                title: 'Apstrādāt pieprasījumu',                  action: 'group-products',                  parentId: 'product-request-parent' },
+    { id: 'export-excel',                  title: 'Eksportēt uz Excel',                       action: 'export-excel',                    parentId: 'product-request-parent' },
+    { id: 'export-horizon-with-quantity',  title: 'Horizon (ar daudzumu)',                    action: 'export-horizon-with-quantity',    parentId: 'product-request-parent' },
+    { id: 'export-horizon-codes-only',     title: 'Horizon (tikai kodi)',                     action: 'export-horizon-codes-only',       parentId: 'product-request-parent' },
 ];

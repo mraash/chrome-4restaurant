@@ -3,7 +3,7 @@ import { categorize } from '../../shared/categorize';
 import { CATCHALL_CATEGORY_NAME } from '../../shared/constants';
 import { getConfig } from '../../shared/storage';
 import type { Category } from '../../shared/types';
-import DIENAS_STYLES from './styles.inject.css';
+import CHEF_SUMMARY_STYLES from './styles.inject.css';
 
 const LV_COLLATOR = new Intl.Collator('lv-LV', { sensitivity: 'base' });
 
@@ -238,7 +238,7 @@ export async function convertChefSummary(): Promise<void> {
 
     document.querySelectorAll('link[rel="stylesheet"], style').forEach(el => el.remove());
     const style = document.createElement('style');
-    style.textContent = DIENAS_STYLES;
+    style.textContent = CHEF_SUMMARY_STYLES;
     document.head.appendChild(style);
     document.title = 'Dienas izejvielu kopsavilkums';
 

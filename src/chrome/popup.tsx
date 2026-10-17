@@ -3,17 +3,17 @@ import { useState, useEffect } from 'preact/hooks';
 import type { ContextMenuAction } from '../shared/types';
 import './popup.css';
 
-type Mode = 'pieprasijums' | 'pavara';
+type Mode = 'product-request' | 'chef-summary';
 
 function App() {
-    const [mode, setMode] = useState<Mode>('pieprasijums');
+    const [mode, setMode] = useState<Mode>('product-request');
     const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
 
     useEffect(() => {
         chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
             const url = tabs[0]?.url ?? '';
             if (/pav(%c4%81|ā)ra/i.test(url) || /kopsavilkum/i.test(url)) {
-                setMode('pavara');
+                setMode('chef-summary');
             }
         });
     }, []);
@@ -47,21 +47,21 @@ function App() {
         <div class="popup">
             <div class="tabs">
                 <button
-                    class={mode === 'pieprasijums' ? 'tab active' : 'tab'}
-                    onClick={() => setMode('pieprasijums')}
+                    class={mode === 'product-request' ? 'tab active' : 'tab'}
+                    onClick={() => setMode('product-request')}
                 >
                     Produktu pieprasījums
                 </button>
                 <button
-                    class={mode === 'pavara' ? 'tab active' : 'tab'}
-                    onClick={() => setMode('pavara')}
+                    class={mode === 'chef-summary' ? 'tab active' : 'tab'}
+                    onClick={() => setMode('chef-summary')}
                 >
                     Pavāra kopsavilkums
                 </button>
             </div>
 
             <div class="actions">
-                {mode === 'pieprasijums' ? (
+                {mode === 'product-request' ? (
                     <>
                         <button class="action-btn primary" onClick={() => run('group-products')}>
                             Apstrādāt pieprasījumu
