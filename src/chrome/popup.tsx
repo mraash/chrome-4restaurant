@@ -1,12 +1,15 @@
 import { render } from 'preact';
 import { useState, useEffect } from 'preact/hooks';
 import type { ContextMenuAction } from '../shared/types';
+import { MergePanel } from './MergePanel';
+import { sendToTab } from './messaging';
 import './popup.css';
 
 type Mode = 'product-request' | 'chef-summary';
 
 function App() {
     const [mode, setMode] = useState<Mode>('product-request');
+    const [merging, setMerging] = useState(false);
     const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
 
     useEffect(() => {
@@ -24,16 +27,7 @@ function App() {
             const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
             if (!tab?.id) throw new Error('Nav aktīvas lapas');
 
-            try {
-                await chrome.tabs.sendMessage(tab.id, { action });
-            } catch {
-                // Content script not yet loaded (page was open before extension loaded) — inject and retry.
-                const files = (chrome.runtime.getManifest().content_scripts ?? [])
-                    .flatMap(cs => cs.js ?? [])
-                    .filter((f): f is string => typeof f === 'string');
-                await chrome.scripting.executeScript({ target: { tabId: tab.id }, files });
-                await chrome.tabs.sendMessage(tab.id, { action });
-            }
+            await sendToTab(tab.id, { action });
 
             setStatus({ text: 'Izpildīts!' });
         } catch (e) {
@@ -48,19 +42,27 @@ function App() {
             <div class="tabs">
                 <button
                     class={mode === 'product-request' ? 'tab active' : 'tab'}
-                    onClick={() => setMode('product-request')}
+                    onClick={() => {
+                        setMode('product-request');
+                        setMerging(false);
+                    }}
                 >
                     Produktu pieprasījums
                 </button>
                 <button
                     class={mode === 'chef-summary' ? 'tab active' : 'tab'}
-                    onClick={() => setMode('chef-summary')}
+                    onClick={() => {
+                        setMode('chef-summary');
+                        setMerging(false);
+                    }}
                 >
                     Pavāra kopsavilkums
                 </button>
             </div>
 
-            <div class="actions">
+            {merging && <MergePanel onBack={() => setMerging(false)} />}
+
+            <div class="actions" hidden={merging}>
                 {mode === 'product-request' ? (
                     <>
                         <button class="action-btn primary" onClick={() => run('group-products')}>
@@ -74,6 +76,9 @@ function App() {
                         </button>
                         <button class="action-btn" onClick={() => run('export-horizon-codes-only')}>
                             Horizon (tikai kodi)
+                        </button>
+                        <button class="action-btn" onClick={() => setMerging(true)}>
+                            Apvienot vairākus pieprasījumus
                         </button>
                     </>
                 ) : (

@@ -1,0 +1,20 @@
+.four-restaurant-warnings {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: 420px;
+  padding: 10px 12px;
+  border: 1px solid #b03030;
+  border-radius: 7px;
+  background: #fbe9e9;
+  color: #b03030;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.four-restaurant-warnings button { margin-top: 8px; }
+
+@media print {
+  .four-restaurant-warnings { display: none; }
+}

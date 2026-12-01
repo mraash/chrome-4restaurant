@@ -1,4 +1,5 @@
 import { groupProducts } from '../content/group-products';
+import { readProductRequest } from '../content/read-request';
 import { replaceSignatures } from '../content/signature-replace';
 import { convertChefSummary } from '../pages/chef-summary';
 import { exportExcel } from '../exporters/excel';
@@ -15,7 +16,7 @@ if (!g.__fourRestaurantContentLoaded) {
     chrome.runtime.onMessage.addListener(
         (message: RuntimeMessage, _sender, sendResponse: (response: RuntimeResponse) => void) => {
             handle(message)
-                .then(() => sendResponse({ ok: true }))
+                .then(response => sendResponse(response))
                 .catch((err: unknown) => {
                     console.error('[4Restaurant]', err);
                     sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) });
@@ -25,23 +26,26 @@ if (!g.__fourRestaurantContentLoaded) {
     );
 }
 
-async function handle(message: RuntimeMessage): Promise<void> {
+async function handle(message: RuntimeMessage): Promise<RuntimeResponse> {
     switch (message.action) {
         case 'group-products':
             await groupProducts();
             replaceSignatures();
-            return;
+            break;
         case 'export-excel':
             await exportExcel();
-            return;
+            break;
         case 'export-horizon-with-quantity':
             await exportHorizon({ includeQuantities: true });
-            return;
+            break;
         case 'export-horizon-codes-only':
             await exportHorizon({ includeQuantities: false });
-            return;
+            break;
         case 'convert-chef-summary':
             await convertChefSummary();
-            return;
+            break;
+        case 'read-product-request':
+            return { ok: true, request: await readProductRequest() };
     }
+    return { ok: true };
 }

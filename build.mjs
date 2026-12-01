@@ -4,10 +4,11 @@ import { argv } from 'node:process';
 
 const DIST = 'dist';
 const SRC = 'src/chrome';
-const STATIC_FILES = ['manifest.json', 'options.html', 'popup.html'];
+const STATIC_FILES = ['manifest.json', 'merged.html', 'options.html', 'popup.html'];
 const ENTRIES = [
     `${SRC}/content-script.ts`,
     `${SRC}/service-worker.ts`,
+    `${SRC}/merged.ts`,
     `${SRC}/options.tsx`,
     `${SRC}/popup.tsx`,
 ];

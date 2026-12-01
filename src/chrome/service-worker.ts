@@ -1,4 +1,4 @@
-import { CONTEXT_MENU_ITEMS } from '../shared/constants';
+import { CONTEXT_MENU_ITEMS, MERGED_PAGE } from '../shared/constants';
 import type { RuntimeMessage } from '../shared/types';
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -8,7 +8,7 @@ chrome.runtime.onInstalled.addListener(() => {
                 id: item.id,
                 title: item.title,
                 contexts: ['page', 'frame', 'selection'],
-                documentUrlPatterns: ['file:///*'],
+                documentUrlPatterns: ['file:///*', `${chrome.runtime.getURL(MERGED_PAGE)}*`],
                 ...(item.parentId ? { parentId: item.parentId } : {}),
             });
         }

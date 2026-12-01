@@ -36,11 +36,43 @@ export type ContextMenuAction
         | 'export-horizon-codes-only'
         | 'convert-chef-summary';
 
+export type RuntimeAction = ContextMenuAction | 'read-product-request';
+
 export interface RuntimeMessage {
-    action: ContextMenuAction;
+    action: RuntimeAction;
 }
 
 export interface RuntimeResponse {
     ok: boolean;
     error?: string;
+    /** Set only for `read-product-request`; `null` when the page is not a product request. */
+    request?: ProductRequest | null;
+}
+
+export interface HeaderSegment {
+    kind: 'heading' | 'block' | 'text' | 'date';
+    text: string;
+}
+
+export interface ProductRow {
+    code: string;
+    name: string;
+    unit: string;
+    note: string;
+    total: number;
+}
+
+/** A product request read from a single page. */
+export interface ProductRequest {
+    /** Request date as `YYYY-MM-DD`. */
+    date: string;
+    /** Document heading. */
+    title: string;
+    header: HeaderSegment[];
+    rows: ProductRow[];
+    footer: string[];
+    /** Whether the signature labels in the footer have already been swapped. */
+    signaturesReplaced: boolean;
+    /** Absolute URLs of the stylesheets linked from the page. */
+    stylesheets: string[];
 }

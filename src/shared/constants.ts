@@ -29,6 +29,14 @@ export const SEPARATOR_ROW_CLASS = 'four-restaurant-separator';
 /** Default name for the bucket holding products that don't match any category. */
 export const CATCHALL_CATEGORY_NAME = 'Pārējie';
 
+/** Body dataset key that marks a document produced by merging several product requests. */
+export const MERGED_MARKER = 'fourRestaurantMerged';
+export const REQUESTED_CELL_CLASS = 'four-restaurant-requested';
+export const ISSUED_CELL_CLASS = 'four-restaurant-issued';
+export const ISSUED_COLUMN = 'Izsn.';
+/** Extension page that shows a merged product request. */
+export const MERGED_PAGE = 'merged.html';
+
 export interface ContextMenuDef {
     id: string;
     title: string;

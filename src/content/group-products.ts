@@ -1,6 +1,7 @@
 import { categorize } from '../shared/categorize';
 import { CATCHALL_CATEGORY_NAME, SEPARATOR_ROW_CLASS } from '../shared/constants';
 import { getConfig } from '../shared/storage';
+import type { Category } from '../shared/types';
 import { findProductTable, readLayout } from './table';
 
 const LV_COLLATOR = new Intl.Collator('lv-LV', { sensitivity: 'base' });
@@ -19,6 +20,12 @@ export async function groupProducts(): Promise<void> {
         return;
     }
 
+    const config = await getConfig();
+    groupTable(table, config.categories);
+}
+
+/** Groups the rows of the given product table. The table may belong to a detached document. */
+export function groupTable(table: HTMLTableElement, categories: Category[]): void {
     removeExistingSeparators(table);
 
     const layout = readLayout(table);
@@ -30,16 +37,15 @@ export async function groupProducts(): Promise<void> {
         return;
     }
 
-    const config = await getConfig();
     const colspan = layout.headers.length;
 
     const buckets = new Map<string, HTMLTableRowElement[]>();
-    for (const cat of config.categories) buckets.set(cat.id, []);
+    for (const cat of categories) buckets.set(cat.id, []);
     const catchall: HTMLTableRowElement[] = [];
 
     for (const row of layout.bodyRows) {
         const productName = (row.cells[nameIdx]?.textContent ?? '').trim();
-        const cat = categorize(productName, config.categories);
+        const cat = categorize(productName, categories);
         if (cat) {
             buckets.get(cat.id)!.push(row);
         } else {
@@ -55,7 +61,7 @@ export async function groupProducts(): Promise<void> {
     for (const rows of buckets.values()) rows.sort(sortByName);
     catchall.sort(sortByName);
 
-    for (const cat of config.categories) {
+    for (const cat of categories) {
         const rows = buckets.get(cat.id);
         if (!rows || rows.length === 0) continue;
         layout.tbody.appendChild(createSeparator(cat.name || 'Bez nosaukuma', colspan));

@@ -1,0 +1,4 @@
+.four-restaurant-requested { border-left: 3px double #111111; }
+.four-restaurant-requested:not(:last-child) { border-right: 1px dotted #999999; }
+.four-restaurant-issued { border-left: 1px dotted #999999; min-width: 60px; }
+td:first-child, th.four-restaurant-requested { white-space: nowrap; }

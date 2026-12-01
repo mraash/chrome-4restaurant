@@ -107,3 +107,47 @@ body {
   color: var(--danger);
   background: #fbe9e9;
 }
+
+/* --- Merge panel --- */
+
+.actions[hidden] { display: none; }
+
+.merge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.merge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 4px;
+  cursor: pointer;
+}
+
+.merge-item.disabled { cursor: default; }
+
+.merge-item-title { font-weight: 600; }
+
+.merge-item-detail {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.merge-item-detail.error { color: var(--danger); }
+
+.merge-message {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.merge-message.error { color: var(--danger); }
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

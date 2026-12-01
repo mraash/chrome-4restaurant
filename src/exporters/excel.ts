@@ -1,5 +1,5 @@
 import ExcelJS, { type Borders, type Worksheet } from 'exceljs';
-import { SEPARATOR_ROW_CLASS, SIGNATURE_DONE_MARKER } from '../shared/constants';
+import { REQUESTED_CELL_CLASS, SEPARATOR_ROW_CLASS, SIGNATURE_DONE_MARKER } from '../shared/constants';
 import { findProductTable, readLayout, type TableLayout } from '../content/table';
 import { createSignatureSwapper } from '../content/signature-replace';
 import { getConfig } from '../shared/storage';
@@ -257,6 +257,9 @@ function writeDataRow(
                 const fraction = totalNum !== 0 ? orig / totalNum : 0;
                 cell.value = { formula: `ROUND(${totalRef}*${fraction.toFixed(10)},3)` };
             }
+        } else if (tr.cells[i]?.classList.contains(REQUESTED_CELL_CLASS)) {
+            // Day column of a merged request — keep the quantity numeric.
+            cell.value = parseNumber(cellTexts[i]) ?? '';
         } else {
             cell.value = cellTexts[i] ?? '';
         }
